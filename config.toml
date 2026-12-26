@@ -1,0 +1,76 @@
+# Helix configuration
+#   https://docs.helix-editor.com/configuration.html
+# Defaults displayed in end line comments
+
+# ---------------------------------------------------------
+# Theme
+#    https://docs.helix-editor.com/themes.html
+# ---------------------------------------------------------
+
+# Use `:theme ` completion options for available themes
+theme = "ayu_dark"
+
+# ---------------------------------------------------------
+# Editor
+#   https://docs.helix-editor.com/editor.html
+# ---------------------------------------------------------
+
+[editor]
+
+# Highlight line cursor is on
+cursorline = true # false
+# Auto popup of auto-completion; manually trigger with C-x
+auto-completion = false # true
+# Auto format (`%=`) via LSP on file save
+auto-format = false # true
+# Display open buffers at top
+bufferline = "always" # never
+# Max line length for `:reflow` and soft-wrap (if set)
+text-width = 100 # 80
+# Insert trailing line ending on write if missing
+insert-final-newline = false # true
+# Whether to insert pairs of parentheses, etc, when typed
+auto-pairs = false # true
+
+[editor.lsp]
+# TODO(gf) haven't seen this yet; true?
+display-inlay-hints = true # false
+
+[editor.cursor-shape]
+insert = "bar"       # block
+select = "underline" # block
+
+[editor.file-picker]
+# Whether to hide hidden files in file picker
+hidden = false # true
+# Enable reading *.ignore files from parent directories
+parents = false # true
+
+[editor.gutters]
+# Gutter symbols: diff, line-numbers, diagnostics, spacer
+layout = ["diff", "line-numbers", "diagnostics"] # [dg,s,ln,s,df]
+# Min number of characters to use for line-number gutter
+line-numbers.min-width = 4 # 3
+  
+[editor.soft-wrap]
+enable = true # false
+# Max indentation to carry over when soft-wrapping
+max-indent-retain = 0
+# Text inserted before soft-wrapped line
+wrap-indicator = ""  # ↪
+# Soft wrap using `text-width` if less than window width
+wrap-at-text-width = true # false
+ 
+[editor.inline-diagnostics]
+cursor-line = "hint" # disable
+
+# ---------------------------------------------------------
+# Key Remapping
+#   https://docs.helix-editor.com/remapping.html
+# ---------------------------------------------------------
+
+[keys.normal]
+G = "goto_file_end"  # goto_line (<n>G); use <n>gg instead
+C-j = "decrement"  # no_op
+C-k = "increment"  # no_op
+"'" = "switch_case"  # no_op
