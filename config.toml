@@ -33,7 +33,7 @@ insert-final-newline = false # true
 auto-pairs = false # true
 
 [editor.lsp]
-# TODO(gf) haven't seen this yet; true?
+# Inlaid LSP hints such as C or Python args and retvals
 display-inlay-hints = true # false
 
 [editor.cursor-shape]
@@ -70,7 +70,11 @@ cursor-line = "hint" # disable
 # ---------------------------------------------------------
 
 [keys.normal]
-G = "goto_file_end"  # goto_line (<n>G); use <n>gg instead
+G = "goto_last_line"  # goto_line (<n>G); use <n>gg instead
 C-j = "decrement"  # no_op
 C-k = "increment"  # no_op
+"'" = "switch_case"  # no_op
+
+[keys.select]
+G = "extend_to_last_line"  # whatever g.e does
 "'" = "switch_case"  # no_op
